@@ -191,7 +191,6 @@ class LessonTimeApp(QWidget, Ui_Form):
             self.timer.stop()
             self.remaining_time = 0
             self.is_running = False
-            self.setModeButton(True)
             self.ui.timerZone.setText(f"00:00")
 
             if not self.is_resting:
@@ -204,7 +203,7 @@ class LessonTimeApp(QWidget, Ui_Form):
 
                 self.ui.focusZone.setText("Сессия окончена")
                 self.ui.progressZone.setValue(self.relax_time + self.work_time)
-                self.ui.startBtn.setEnabled(False)
+                self.setModeButton(True)
 
         else:
             if not self.is_resting:
@@ -253,13 +252,7 @@ class LessonTimeApp(QWidget, Ui_Form):
 
         self.timerView()
 
-        if "Пауза: " in self.ui.focusZone.text():
-            self.ui.focusZone.setText(f"{self.ui.focusZone.text()[6:]}")
-
-        elif self.ui.focusZone.text() == "Сессия окончена":
-            self.ui.focusZone.setText(self.activeTask)
-            self.ui.startBtn.setEnabled(True)
-
+        self.ui.focusZone.setText(self.activeTask)
         self.update()
 
     def set_mode(self, work_time, relax_time):
@@ -272,6 +265,8 @@ class LessonTimeApp(QWidget, Ui_Form):
             self.is_running = False
 
             self.timerView()
+            self.ui.progressZone.setMaximum(self.work_time + self.relax_time)
+            self.ui.progressZone.setValue(0)
             self.update()
 
     def on_custom_clicked(self):
